@@ -1,0 +1,2 @@
+source C:/Users/User/Documents/repos/esp32s3-voice-assistant/build/bootloader/gdbinit/symbols
+source C:/Users/User/Documents/repos/esp32s3-voice-assistant/build/bootloader/gdbinit/connect
