@@ -1,3 +1,3 @@
 #pragma once
 
-void llm_task(void* arg);
+void llm_task(void *arg);
