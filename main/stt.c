@@ -53,6 +53,7 @@ void stt_task(void* arg)
 
 void stt_start_stream(void)
 {
+    printf("STT stream started (triggered by wake word)\n");
     event_set(EVT_USER_SPEAKING);
     ESP_LOGI(TAG, "STT stream started");
 }
