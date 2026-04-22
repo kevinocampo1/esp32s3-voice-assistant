@@ -146,7 +146,6 @@ static esp_err_t stt_open_websocket(stt_session_t *session)
         .uri = "wss://api.deepgram.com/v1/listen?encoding=linear16&sample_rate=16000&channels=1&interim_results=true&smart_format=true&punctuate=true",
         .headers = headers,
         .buffer_size = 2048,
-        .event_handler = websocket_event_handler,
         .user_context = session,
         .disable_auto_reconnect = true,
     };
@@ -156,6 +155,14 @@ static esp_err_t stt_open_websocket(stt_session_t *session)
         ESP_LOGE(TAG, "Failed to init websocket client");
         return ESP_FAIL;
     }
+
+    // ✅ Correct function for ESP-IDF 5.5.3
+    esp_websocket_register_events(
+        s_client,
+        WEBSOCKET_EVENT_ANY,
+        websocket_event_handler,
+        session
+    );
 
     return esp_websocket_client_start(s_client);
 }
